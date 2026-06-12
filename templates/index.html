@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Neurona Artificial - Dengue
+</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+🧠 Neurona Artificial para Casos de Dengue
+</h1>
+
+<!-- CARGA DE DATOS -->
+
+<div class="card">
+
+<h2>
+📂 Cargar Base de Datos
+</h2>
+
+<input
+type="file"
+id="archivo">
+
+<br><br>
+
+<button
+onclick="subirExcel()">
+
+Entrenar Modelo
+
+</button>
+
+<div id="estadisticas"></div>
+
+</div>
+
+<!-- PESOS -->
+
+<div class="card">
+
+<h2>
+⚙️ Parámetros Aprendidos
+</h2>
+
+<div id="pesosModelo">
+
+Espere a cargar el Excel...
+
+</div>
+
+</div>
+
+<!-- ECUACIONES -->
+
+<div class="card">
+
+<h2>
+📐 Modelo Matemático
+</h2>
+
+<p>
+<b>Función lineal:</b>
+</p>
+
+<p>
+z = w₁X₁ + w₂X₂ + b
+</p>
+
+<br>
+
+<p>
+<b>Función Sigmoide:</b>
+</p>
+
+<p>
+σ(z) = 1 / (1 + e⁻ᶻ)
+</p>
+
+<br>
+
+<p>
+σ(z) ≥ 0.5 → Atención Tardía
+</p>
+
+<p>
+σ(z) &lt; 0.5 → Atención Eficiente
+</p>
+
+</div>
+
+<!-- DATOS DEL PACIENTE -->
+
+<div class="card">
+
+<h2>
+👤 Datos del Paciente
+</h2>
+
+<label>
+Edad
+</label>
+
+<input
+type="number"
+id="edad"
+value="52">
+
+<label>
+Sexo
+</label>
+
+<select id="sexo">
+
+<option value="1">
+Masculino
+</option>
+
+<option value="0">
+Femenino
+</option>
+
+</select>
+
+<br><br>
+
+<button
+onclick="calcular()">
+
+Evaluar Paciente
+
+</button>
+
+</div>
+
+<!-- NEURONA -->
+
+<div class="card">
+
+<h2>
+🔬 Arquitectura de la Neurona
+</h2>
+
+<div class="neurona-container">
+
+<div class="entrada">
+
+X₁
+
+<br>
+
+Edad
+
+</div>
+
+<div class="entrada">
+
+X₂
+
+<br>
+
+Sexo
+
+</div>
+
+<div class="neurona">
+
+Σ
+
+</div>
+
+<div
+class="salida"
+id="resultadoNeurona">
+
+Y
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RESULTADOS -->
+
+<div class="card">
+
+<h2>
+📊 Resultados
+</h2>
+
+<div id="resultados">
+
+Esperando evaluación...
+
+</div>
+
+</div>
+
+<!-- INTERPRETACIÓN -->
+
+<div class="card">
+
+<h2>
+📝 Interpretación
+</h2>
+
+<div id="interpretacion">
+
+La interpretación aparecerá aquí.
+
+</div>
+
+</div>
+
+<!-- TABLA -->
+
+<div class="card">
+
+<h2>
+📋 Vista Previa de Datos
+</h2>
+
+<table id="tablaDatos">
+
+</table>
+
+</div>
+
+<!-- HISTOGRAMA -->
+
+<div class="card">
+
+<h2>
+📈 Distribución de Edades
+</h2>
+
+<img
+id="grafico"
+width="700">
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static',
+filename='script.js') }}">
+</script>
+
+</body>
+
+</html>
